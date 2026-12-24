@@ -58,13 +58,13 @@ while (reader.Read())
 - `orders`, `order_items`, `order_shipments` — заказы, позиции и отправления.
 - `promo_codes`, `gifts`, `cart_gifts` — промокоды и подарки.
 
-Денежные суммы хранятся в копейках. Промокод COFFEE10 задаёт демонстрационную скидку 10%. Проверку остатков, расчёт итогов и создание заказа следует реализовать в серверной логике в транзакции. База содержит структуру и примеры данных, API и интерфейс подключаются отдельно.
+Денежные суммы хранятся в рублях в полях с суффиксом _rubles (например, 535.00 или 481.50). Промокод COFFEE10 задаёт демонстрационную скидку 10%. Проверку остатков, расчёт итогов и создание заказа следует реализовать в серверной логике в транзакции. База содержит структуру и примеры данных, API и интерфейс подключаются отдельно.
 
 ## Пример SQL
 
 ```sql
 SELECT c.name, w.grams, g.name AS grind,
-       v.price_kopecks / 100.0 AS price_rub,
+       v.price_rubles AS price_rub,
        v.discount_percent, s.name AS warehouse, i.quantity
 FROM coffees c
 JOIN variants v ON v.coffee_id = c.id
@@ -74,3 +74,4 @@ JOIN inventory i ON i.variant_id = v.id
 JOIN warehouses s ON s.id = i.warehouse_id
 WHERE c.id = 1;
 ```
+
